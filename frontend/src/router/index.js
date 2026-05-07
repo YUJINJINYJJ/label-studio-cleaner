@@ -1,6 +1,10 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import FileManagerView from '../views/FileManagerView.vue'
+import CleaningView from '../views/CleaningView.vue'
+import SearchView from '../views/SearchView.vue'
+import ExportView from '../views/ExportView.vue'
+import QualityReportView from '../views/QualityReportView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -14,6 +18,26 @@ const router = createRouter({
       path: '/files',
       name: 'file-manager',
       component: FileManagerView,
+    },
+    {
+      path: '/cleaning',
+      name: 'cleaning',
+      component: CleaningView,
+    },
+    {
+      path: '/search',
+      name: 'search',
+      component: SearchView,
+    },
+    {
+      path: '/export',
+      name: 'export',
+      component: ExportView,
+    },
+    {
+      path: '/quality',
+      name: 'quality',
+      component: QualityReportView,
     },
   ],
 })

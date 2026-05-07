@@ -14,6 +14,10 @@
           >
             <el-menu-item index="/">首页</el-menu-item>
             <el-menu-item index="/files">文件管理</el-menu-item>
+            <el-menu-item index="/cleaning">数据清洗</el-menu-item>
+            <el-menu-item index="/search">查找筛选</el-menu-item>
+            <el-menu-item index="/export">数据导出</el-menu-item>
+            <el-menu-item index="/quality">质量报告</el-menu-item>
           </el-menu>
         </div>
       </el-header>

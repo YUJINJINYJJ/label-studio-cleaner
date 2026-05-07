@@ -13,11 +13,11 @@
         >
           <template #default>
             <ul style="margin: 10px 0; padding-left: 20px">
-              <li>文件管理 - 批量上传和解析 CSV/JSON 文件</li>
-              <li>数据清洗 - 去重、缺失值处理、格式标准化</li>
-              <li>查找筛选 - 多维度高级搜索</li>
-              <li>数据导出 - 多种格式导出</li>
-              <li>质量报告 - 数据质量分析</li>
+              <li><router-link to="/files">文件管理</router-link> - 批量上传和解析 CSV/JSON 文件</li>
+              <li><router-link to="/cleaning">数据清洗</router-link> - 去重、缺失值处理、格式标准化</li>
+              <li><router-link to="/search">查找筛选</router-link> - 多维度高级搜索</li>
+              <li><router-link to="/export">数据导出</router-link> - 多种格式导出</li>
+              <li><router-link to="/quality">质量报告</router-link> - 数据质量分析</li>
             </ul>
           </template>
         </el-alert>
@@ -54,5 +54,14 @@ const checkHealth = async () => {
 
 .welcome-card {
   margin-top: 20px;
+}
+
+ul li a {
+  color: #409eff;
+  text-decoration: none;
+}
+
+ul li a:hover {
+  text-decoration: underline;
 }
 </style>
