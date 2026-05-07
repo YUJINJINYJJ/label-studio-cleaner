@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Query
+from typing import List
 
 from app.services.quality_service import get_quality_service
 from app.models.quality import QualityReport

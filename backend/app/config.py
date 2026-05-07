@@ -12,7 +12,7 @@ class Settings:
     PORT: int = int(os.getenv("PORT", "8000"))
 
     UPLOAD_DIR: str = os.getenv("UPLOAD_DIR", "./uploads")
-    MAX_FILE_SIZE: int = int(os.getenv("MAX_FILE_SIZE", "100 * 1024 * 1024"))
+    MAX_FILE_SIZE: int = int(os.getenv("MAX_FILE_SIZE", "104857600"))
 
     settings = None
 

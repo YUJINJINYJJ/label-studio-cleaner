@@ -14,7 +14,7 @@ class FileService:
         self._parsed_cache: Dict[str, tuple] = {}
 
     async def upload_file(self, filename: str, content: bytes) -> FileUploadResponse:
-        file_info = await self.storage.save_file(filename, content)
+        file_info = self.storage.save_file(filename, content)
         return FileUploadResponse(
             id=file_info["id"],
             filename=file_info["original_filename"],
@@ -23,7 +23,7 @@ class FileService:
         )
 
     async def parse_file(self, file_id: str) -> Optional[ParseResult]:
-        content = await self.storage.get_file_content(file_id)
+        content = self.storage.get_file_content(file_id)
         if content is None:
             return None
 
@@ -51,7 +51,7 @@ class FileService:
     async def get_parsed_data(self, file_id: str) -> Optional[List[Dict[str, Any]]]:
         if file_id in self._parsed_cache:
             return self._parsed_cache[file_id][0]
-        content = await self.storage.get_file_content(file_id)
+        content = self.storage.get_file_content(file_id)
         if content is None:
             return None
         records, _ = self.parser.parse(content)
@@ -61,7 +61,7 @@ class FileService:
     async def delete_file(self, file_id: str) -> bool:
         if file_id in self._parsed_cache:
             del self._parsed_cache[file_id]
-        return await self.storage.delete_file(file_id)
+        return self.storage.delete_file(file_id)
 
     def list_files(self) -> FileListResponse:
         files = self.storage.list_files()
@@ -94,7 +94,7 @@ class FileService:
             output_filename += '.json'
 
         merged_content = json.dumps(all_records, ensure_ascii=False, indent=2).encode('utf-8')
-        file_info = await self.storage.save_file(output_filename, merged_content)
+        file_info = self.storage.save_file(output_filename, merged_content)
 
         return {
             "merged_file_id": file_info["id"],

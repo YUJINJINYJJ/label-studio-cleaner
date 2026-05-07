@@ -262,7 +262,7 @@ class CleaningService:
                 records = self.batch_update(records, config)
 
         cleaned_content = json.dumps(records, ensure_ascii=False, indent=2).encode('utf-8')
-        file_info = await self.file_service.storage.save_file('cleaned_data.json', cleaned_content)
+        file_info = self.file_service.storage.save_file('cleaned_data.json', cleaned_content)
 
         return {
             'original_count': original_count,

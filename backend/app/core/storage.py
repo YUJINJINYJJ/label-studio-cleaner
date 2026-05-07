@@ -1,15 +1,13 @@
 import os
-import shutil
 import uuid
 from pathlib import Path
 from typing import List, Optional
-import aiofiles
 from datetime import datetime
 
 
 class LocalStorage:
     def __init__(self, upload_dir: str = "./uploads"):
-        self.upload_dir = Path(upload_dir)
+        self.upload_dir = Path(upload_dir).resolve()
         self.ensure_upload_dir()
 
     def ensure_upload_dir(self):
@@ -18,14 +16,13 @@ class LocalStorage:
     def generate_file_id(self) -> str:
         return f"{uuid.uuid4().hex}"
 
-    async def save_file(self, filename: str, content: bytes) -> tuple:
+    def save_file(self, filename: str, content: bytes) -> dict:
         file_id = self.generate_file_id()
         ext = Path(filename).suffix.lower()
         stored_filename = f"{file_id}{ext}"
         file_path = self.upload_dir / stored_filename
 
-        async with aiofiles.open(file_path, 'wb') as f:
-            await f.write(content)
+        file_path.write_bytes(content)
 
         stat = file_path.stat()
         return {
@@ -37,7 +34,7 @@ class LocalStorage:
             "created_at": datetime.now()
         }
 
-    async def delete_file(self, file_id: str) -> bool:
+    def delete_file(self, file_id: str) -> bool:
         for file_path in self.upload_dir.iterdir():
             if file_path.stem == file_id or file_path.name.startswith(file_id):
                 file_path.unlink()
@@ -57,11 +54,10 @@ class LocalStorage:
                 })
         return sorted(files, key=lambda x: x["created_at"], reverse=True)
 
-    async def get_file_content(self, file_id: str) -> Optional[bytes]:
+    def get_file_content(self, file_id: str) -> Optional[bytes]:
         for file_path in self.upload_dir.iterdir():
             if file_path.stem == file_id:
-                async with aiofiles.open(file_path, 'rb') as f:
-                    return await f.read()
+                return file_path.read_bytes()
         return None
 
     def file_exists(self, file_id: str) -> bool:

@@ -35,7 +35,7 @@ class ExportService:
             content = self.to_labelstudio_json(records, request.options)
             filename = 'export.json'
 
-        file_info = await self.file_service.storage.save_file(filename, content)
+        file_info = self.file_service.storage.save_file(filename, content)
 
         return ExportResult(
             export_file_id=file_info['id'],
